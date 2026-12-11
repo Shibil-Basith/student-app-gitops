@@ -20,9 +20,26 @@ spec:
       labels:
         app: taskflow
     spec:
+      initContainers:
+        - name: init-db
+          image: shibilbasith11/taskflow:build-required
+          imagePullPolicy: Always
+          command: ["python", "-m", "flask", "--app", "app", "init-db"]
+          envFrom:
+            - configMapRef:
+                name: taskflow-config
+            - secretRef:
+                name: taskflow-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
       containers:
         - name: taskflow
-          image: shibilbasith11/taskflow:latest
+          image: shibilbasith11/taskflow:build-required
           imagePullPolicy: Always
           ports:
             - name: http

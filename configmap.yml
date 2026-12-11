@@ -8,4 +8,3 @@ data:
   DB_PORT: "5432"
   DB_NAME: "taskflow"
   DB_SSLMODE: "require"
-  AUTO_CREATE_DB: "true"
