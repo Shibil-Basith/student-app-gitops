@@ -7,4 +7,3 @@ data:
   DB_HOST: "REPLACE_WITH_PRIVATE_RDS_ENDPOINT"
   DB_PORT: "3306"
   DB_NAME: "taskflow"
-  DB_SSL_CA: "/app/certs/global-bundle.pem"
